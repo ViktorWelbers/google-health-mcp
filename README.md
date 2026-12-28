@@ -99,7 +99,7 @@ claude mcp add google-health \
 
 ## Kubernetes / Container Deployment
 
-Images are published to GHCR for `linux/amd64`. No build step needed:
+Images are published to GHCR for `linux/amd64` and `linux/arm64`. No build step needed:
 
 ```sh
 docker pull ghcr.io/viktorwelbers/google-health-mcp:0.1.0
