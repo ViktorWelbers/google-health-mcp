@@ -2,7 +2,7 @@
 # ^ HEALTH_TOKEN_PATH is a filesystem path, not a credential. The check
 #   fires on the variable name alone; the token itself is mounted, never baked in.
 # ---- build ----
-FROM golang:1.27-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 
 WORKDIR /src
 
@@ -13,8 +13,10 @@ RUN go mod download
 COPY . .
 
 # Fully static binary: no libc, no cgo, so it runs on scratch.
+ARG TARGETOS=linux
+ARG TARGETARCH
 ARG VERSION=dev
-RUN CGO_ENABLED=0 GOOS=linux go build \
+RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build \
       -trimpath \
       -ldflags="-s -w -X main.version=${VERSION}" \
       -o /out/health-mcp .

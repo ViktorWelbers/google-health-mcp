@@ -17,9 +17,9 @@ env:
 
 jobs:
   build:
-    # Explicitly amd64, not one of the macOS profiles: this image only ever runs
-    # on the k3s nodes, which are x86_64 Ubuntu. Namespace's Remote Builders
-    # build that natively, so there is no QEMU in the path.
+    # Explicitly amd64, not one of the macOS profiles: the Go build stage runs
+    # natively on $BUILDPLATFORM and cross-compiles for amd64 and arm64 with
+    # CGO_ENABLED=0, so there is no QEMU in the path.
     runs-on: nscloud-ubuntu-22.04-amd64-4x8
     permissions:
       contents: read
@@ -53,7 +53,7 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           context: .
-          platforms: linux/amd64
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
